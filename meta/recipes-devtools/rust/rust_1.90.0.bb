@@ -7,6 +7,9 @@ LIC_FILES_CHKSUM = "file://COPYRIGHT;md5=11a3899825f4376896e438c8c753f8dc"
 inherit rust
 inherit cargo_common
 
+PACKAGECONFIG ??= ""
+PACKAGECONFIG[rust-lld] = ",,lld-native,"
+
 DEPENDS += "llvm"
 # native rust uses cargo/rustc from binary snapshots to bootstrap
 # but everything else should use our native builds
